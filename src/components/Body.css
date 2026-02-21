@@ -7,6 +7,7 @@
 .MainContainer {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   width: 100%;
 }
 .navTop {
@@ -54,8 +55,9 @@
 
 .mainInputSection {
   max-width: 800px;
+  width:100%;
   margin-inline: auto;
-  margin-top: 10%;
+  margin-bottom: 5%;
 }
 .introText {
   width: 800px;
@@ -70,7 +72,7 @@
   font-weight: 300;
 }
 
-.hi_text img {
+.hi_text img, .gemini-icon {
   width: 20px;
 }
 .introText h3 {
@@ -137,4 +139,53 @@
 }
 .send_icon:hover {
   background-color: #dce3ef;
+}
+.result-title{
+  display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.result{
+  padding: 20px;
+  max-height: 60vh;
+  overflow-y: scroll;
+}
+.result::-webkit-scrollbar{
+  display: none;
+}
+
+.resultData{
+  display: flex;
+  align-items: start;
+  gap: 20px;
+}
+.resultData div{
+  font-size: 16px;
+  line-height: 28px;
+}
+.resultData div p{
+  padding-bottom: 10px;
+}
+.loading{
+  width: 100%;
+}
+.loading .loading-items{
+  width: 100%;
+  height: 30px;
+  border-radius: 5px;
+  background: linear-gradient(to right, #d7f0ff, #e6faff, #d7f0ff);
+  background-size: 200% 100%;
+  margin-bottom: 15px;
+  animation: loader 3s infinite linear;
+}
+
+@keyframes loader{
+  0%{
+     background-position: 200% 0;
+  }
+  
+  100%{
+    background-position: -200% 0;
+  }
 }

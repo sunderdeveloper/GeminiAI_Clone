@@ -12,17 +12,22 @@ const ContextProvider = (props) => {
   const [resultData, setResultData] = useState("");
 
   const runPrompt = async () => {
-    const query = input;
-
+    setShowResult(true);
+    setResultData("");
+    setLoading(true);
+     
+    setRecentPrompts(input)
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
-      contents: query,
+      contents: input,
     });
-
-    setShowResult(true);
-    setLoading(true);
+    
+    
+    
+     
     const result = response.text;
     setResultData(result);
+    // setLoading(false);
     setInput("");
   };
 
@@ -35,7 +40,7 @@ const ContextProvider = (props) => {
     showResult,
 
     recentPrompts,
-    setRecentPrompts,
+     
     prevResult,
     setPrevresult,
     resultData,
