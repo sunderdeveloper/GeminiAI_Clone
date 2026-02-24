@@ -93,3 +93,8 @@
 .help:hover {
   background-color: #dce3ef;
 }
+@media (max-width: 767px) {
+  .sideBar {
+    position: absolute;
+  }
+}

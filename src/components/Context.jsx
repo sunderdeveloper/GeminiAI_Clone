@@ -11,23 +11,37 @@ const ContextProvider = (props) => {
   const [prevResult, setPrevresult] = useState([]);
   const [resultData, setResultData] = useState("");
 
+  const delayRes = (index, nextword) => {
+    setTimeout(() => {
+      setResultData((prev) => prev + nextword);
+    }, 100 * index);
+  };
+  const newChat = () => {
+    setShowResult(false);
+  };
   const runPrompt = async () => {
     setShowResult(true);
     setResultData("");
     setLoading(true);
-     
-    setRecentPrompts(input)
+
+    setRecentPrompts(input);
+    setPrevresult((prev) => [...prev, input]);
+
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: input,
     });
-    
-    
-    
-     
+
     const result = response.text;
+    let newRes = result.split(" ");
+
+    for (let i = 0; i < newRes.length; i++) {
+      const nextWord = newRes[i];
+      delayRes(i, nextWord + " ");
+    }
+
     setResultData(result);
-    // setLoading(false);
+    setLoading(false);
     setInput("");
   };
 
@@ -40,11 +54,12 @@ const ContextProvider = (props) => {
     showResult,
 
     recentPrompts,
-     
+
     prevResult,
     setPrevresult,
     resultData,
     setResultData,
+    newChat,
   };
 
   return (

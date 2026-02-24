@@ -1,9 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({
-  apiKey: "AIzaSyCjZVXAHj-uEiiblBYvS1avw9MRX4fdUUA",
+  apiKey: "AIzaSyAPT2eJDWMVauI9EpIM6UtiXzBZirM1Fac",
 });
-
- 
 
 export default ai;

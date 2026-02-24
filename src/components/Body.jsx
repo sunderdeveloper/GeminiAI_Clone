@@ -8,11 +8,18 @@ import { MdOutlineTune } from "react-icons/md";
 import { FaMicrophone } from "react-icons/fa";
 import { IoSend } from "react-icons/io5";
 import { Context } from "./Context";
-import ReactMarkdown from "react-markdown"
+import ReactMarkdown from "react-markdown";
 
 const Body = () => {
-  const { input, setInput, runPrompt, showResult, resultData, recentPrompts, loading } =
-    useContext(Context);
+  const {
+    input,
+    setInput,
+    runPrompt,
+    showResult,
+    resultData,
+    recentPrompts,
+    loading,
+  } = useContext(Context);
   return (
     <div className="MainContainer">
       <div className="navTop">
@@ -44,20 +51,21 @@ const Body = () => {
               <div className="profile-icon">
                 <FaUser />
               </div>
-             <p>{recentPrompts}</p>
+              <p>{recentPrompts}</p>
             </div>
-           {loading ? 
-           <div className="loading">
-              <div className="loading-items"></div>
-              <div className="loading-items"></div>
-           </div> 
-           : 
-           <div className="resultData">
-            <img src={gemini_icon} alt="" className="gemini-icon"/>
-             <div>
-              <ReactMarkdown>{resultData}</ReactMarkdown>
-             </div>
-           </div>}
+            {loading ? (
+              <div className="loading">
+                <div className="loading-items"></div>
+                <div className="loading-items"></div>
+              </div>
+            ) : (
+              <div className="resultData">
+                <img src={gemini_icon} alt="" className="gemini-icon" />
+                <div>
+                  <ReactMarkdown>{resultData}</ReactMarkdown>
+                </div>
+              </div>
+            )}
           </div>
         )}
         <div className="mainInputBox">

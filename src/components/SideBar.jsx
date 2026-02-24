@@ -1,10 +1,14 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import "./sidebar.css";
 import { IoIosMenu, IoIosSearch, IoIosSettings } from "react-icons/io";
 import { BsChatLeft } from "react-icons/bs";
+import { Context } from "./Context";
 
 const SideBar = () => {
   const [expanded, setExpanded] = useState(false);
+
+  const { prevResult, newChat } = useContext(Context);
+
   return (
     <div>
       <div className={expanded ? "sideBar" : "sideBar_collapse"}>
@@ -16,7 +20,7 @@ const SideBar = () => {
             />
             {expanded ? <IoIosSearch className="img" /> : null}
           </div>
-          <div className="new-chat">
+          <div className="new-chat" onClick={() => newChat()}>
             <BsChatLeft />
             {expanded ? <p>New chat</p> : null}
           </div>
@@ -24,8 +28,9 @@ const SideBar = () => {
             <>
               <div className="recent-chats">
                 <h3>Chats</h3>
-                <p>What is react? ....</p>
-                <p>What is react?....</p>
+                {prevResult.map((item, index) => {
+                  return <p key={index}>{item.slice(0, 25)} ....</p>;
+                })}
               </div>
             </>
           ) : null}
