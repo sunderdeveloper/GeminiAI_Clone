@@ -1,16 +1,53 @@
-# React + Vite
+Gemini AI Clone
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern Gemini AI Clone built using React (Vite) and the Google Gemini API, featuring dynamic chat responses, markdown rendering, loading shimmer effects, and a fully responsive UI built with pure CSS.
 
-Currently, two official plugins are available:
+🌐 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+👉 https://my-gemini-ai-clone.netlify.app/
 
-## React Compiler
+📌 Overview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This project replicates the core functionality of Google Gemini AI, allowing users to:
 
-## Expanding the ESLint configuration
+1. Ask questions
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. Get AI-generated responses
+
+3. View chat history
+
+4. Render markdown responses
+
+5. Experience smooth loading animations
+
+The application focuses on clean component architecture, state management using Context API, and responsive UI design without using any CSS frameworks.
+
+🛠 Tech Stack
+
+⚛ React (Vite)
+
+🧠 Google Gemini API
+
+🎨 Pure CSS (No Tailwind / Bootstrap)
+
+📦 Context API for State Management
+
+📝 React Markdown for formatted AI responses
+
+✨ Features
+
+💬 Real-time AI chat interaction
+
+🧾 Chat history sidebar
+
+🔄 Loading shimmer animation
+
+📄 Markdown rendering support
+
+📱 Fully responsive design
+
+🧠 Context API state management
+
+⚡ Optimized component structure
+
+🎯 Clean and minimal UI inspired by Gemini
